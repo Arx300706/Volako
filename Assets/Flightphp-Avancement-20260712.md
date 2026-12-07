@@ -27,7 +27,7 @@
 | 2 | Environnement installé | Terminé | 07/12/26 |
 | 3 | Premier « Hello » avec Flight | Terminé | 07/12/26 |
 | 4 | Cahier des charges lu et note de recherche commencée | Terminé | 07/12/26 |
-| 5 | Modèle de données et base SQLite | À faire | 07/12/26 |
+| 5 | Modèle de données et base SQLite | Terminé | 07/12/26 |
 | 6 | Première entité de bout en bout (clients) | À faire | 07/12/26 |
 | 7 | Authentification et rôles | À faire | 07/12/26 |
 | 8 | Maquettes et retours visuels | À faire | 07/12/26 |

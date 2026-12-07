@@ -30,9 +30,9 @@ Légende : `[ ]` à faire · `[x]` terminé ·  dépend d'une autre tâche
 ### Phase 0 · Mise en place (à faire en premier, débloque ETU004231)
 - [ ] Installer Composer, puis `composer require mikecao/flight`
 - [ ] Créer la structure : `public/` (index.php, css, js), `app/` (controllers, models, views), `database/`, `config/`
-- [ ] `public/index.php` comme point d'entrée unique, lancement avec `php -S localhost:8000 -t public`
-- [ ] Connexion PDO SQLite dans `config/` avec clés étrangères activées (`PRAGMA foreign_keys = ON`)
-- [ ] `.gitignore` (vendor, `*.sqlite`, `.env`) et `.env` pour le secret de session
+- [x] `public/index.php` comme point d'entrée unique, lancement avec `php -S localhost:8000 -t public`
+- [x] Connexion PDO SQLite dans `config/` avec clés étrangères activées (`PRAGMA foreign_keys = ON`)
+- [x] `.gitignore` (vendor, `*.sqlite`, `.env`) et `.env` pour le secret de session
 - [ ] README : installation et lancement
 
 ### Phase 2 · Authentification et autorisation (besoins 1 et 2)  après phase 1 (table `users`)
@@ -64,12 +64,12 @@ Légende : `[ ]` à faire · `[x]` terminé ·  dépend d'une autre tâche
 ## ETU004231 · Données métier et fonctionnalités budgétaires
 
 ### Phase 1 · Base de données (à faire tôt, débloque ETU004196)
-- [ ] `users` : id, nom, email (unique), mot_de_passe_hash, role, devise, cree_le
-- [ ] `categories` : id, user_id, nom, budget_prevu, couleur
-- [ ] `mois` : id, user_id, periode (AAAA-MM, unique par user), salaire, objectif_epargne
-- [ ] `depenses` : id, user_id, category_id, montant, date, note, deleted_at
-- [ ] `database/schema.sql` + script d'initialisation (`php database/init.php`)
-- [ ] Index sur (user_id, date) et jeu de données de test pour développer
+- [x] `users` : id, nom, email (unique), mot_de_passe_hash, role, devise, cree_le
+- [x] `categories` : id, user_id, nom, budget_prevu, couleur
+- [x] `mois` : id, user_id, periode (AAAA-MM, unique par user), salaire, objectif_epargne
+- [x] `depenses` : id, user_id, category_id, montant, date, note, deleted_at
+- [x] `database/schema.sql` + script d'initialisation (`php database/init.php`)
+- [x] Index sur (user_id, date) et jeu de données de test pour développer
 
 ### Phase 4 · Salaire et budget du mois  après phases 1 et 2
 - [ ] Formulaire « Saisir mon salaire du mois » avec objectif d'épargne

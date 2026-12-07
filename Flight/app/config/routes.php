@@ -5,6 +5,8 @@ use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
 
+
+use app\controllers\BudgetController;
 /** 
  * @var Router $router 
  * @var Engine $app
@@ -42,5 +44,13 @@ $router->group('', function(Router $router) use ($app) {
 			'nombre_mois' => (int) $mois,
 		]);
 	});
+
+	$router->get('/mois', [ BudgetController::class, 'index' ]);
+	$router->post('/mois', [ BudgetController::class, 'saveMois' ]);
+
+	$router->get('/categories', [ BudgetController::class, 'index' ]);
+	$router->post('/categories', [ BudgetController::class, 'createCategorie' ]);
+	$router->post('/categories/budget', [ BudgetController::class, 'saveCategorie' ]);
+	$router->post('/categories/renommer', [ BudgetController::class, 'renameCategorie' ]);
 	
 }, [ SecurityHeadersMiddleware::class ]);
