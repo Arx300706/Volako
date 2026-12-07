@@ -13,7 +13,7 @@
 | ETU 2 (numéro étudiant du membre 2) | 4196 |
 | Contexte choisi (gargote, papeterie, autre) | autre |
 | Nom du projet | Volako |
-| Adresse du dépôt Git | … |
+| Adresse du dépôt Git | https://github.com/Arx300706/Volako |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -23,10 +23,10 @@
 
 | # | Étape | Statut | Date de fin |
 |---|---|---|---|
-| 1 | Organisation du binôme | À faire | 07/12/26 |
-| 2 | Environnement installé | À faire | 07/12/26 |
-| 3 | Premier « Hello » avec Flight | À faire | 07/12/26 |
-| 4 | Cahier des charges lu et note de recherche commencée | À faire | 07/12/26 |
+| 1 | Organisation du binôme | Terminé | 07/12/26 |
+| 2 | Environnement installé | Terminé | 07/12/26 |
+| 3 | Premier « Hello » avec Flight | Terminé | 07/12/26 |
+| 4 | Cahier des charges lu et note de recherche commencée | Terminé | 07/12/26 |
 | 5 | Modèle de données et base SQLite | À faire | 07/12/26 |
 | 6 | Première entité de bout en bout (clients) | À faire | 07/12/26 |
 | 7 | Authentification et rôles | À faire | 07/12/26 |
@@ -64,7 +64,7 @@
 - [x] FlightPHP installé
 - [x] Une première route répond dans le navigateur
 - [x] Choix de départ : minimal / ~~squelette~~ (barrer la mention inutile)
-- [ ] Le rôle de chaque dossier ou fichier principal est compris
+- [x] Le rôle de chaque dossier ou fichier principal est compris
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
 
@@ -74,9 +74,9 @@ D'abord l'url écrit dans le navigateur indique le projet, grace à .htaccess, l
 
 ## Étape 4 : Cahier des charges et note de recherche
 
-- [ ] Cahier des charges lu par les deux membres
-- [ ] Rôles et droits de chaque rôle définis (tableau ci-dessous)
-- [ ] Réponses aux pistes de recherche commencées
+- [x] Cahier des charges lu par les deux membres
+- [x] Rôles et droits de chaque rôle définis (tableau ci-dessous)
+- [x] Réponses aux pistes de recherche commencées
 
 **Droits par rôle :**
 
@@ -103,21 +103,21 @@ D'abord l'url écrit dans le navigateur indique le projet, grace à .htaccess, l
 | Suppression logique ou définitive | On utilise `deleted_at` : la ligne reste en base, ce qui permet la corbeille et la restauration. | TODO du projet |
 
 ---
-
 ## Étape 5 : Modèle de données et base SQLite
 
-- [ ] Attributs, types, clés et contraintes définis pour chaque entité
-- [ ] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
-- [ ] Fichier `schema.sql` écrit
-- [ ] Fichier `seed.sql` avec des données de démonstration
-- [ ] Base SQLite créée à partir des scripts
-- [ ] Connexion PDO fonctionnelle
+- [x] Attributs, types, clés et contraintes définis pour chaque entité
+- [x] Schéma du modèle dessiné (image ou fichier ajouté au dépôt)
+- [x] Fichier `schema.sql` écrit
+- [x] Fichier `seed.sql` avec des données de démonstration
+- [x] Base SQLite créée à partir des scripts
+- [x] Connexion PDO fonctionnelle
 
 **Entités retenues et choix importants (clés, contraintes, suppression logique ou non) :**
 
-…
+Entités retenues pour Volako : **role** et **devise** (référentiels), **compte** (comptes utilisateurs rattachés à un rôle et une devise, e-mail *UNIQUE*), **mois** (référentiel des 12 mois de l'année, de Janvier à Décembre), **salaire** (montant *>= 0*, *UNIQUE(id_compte, id_mois)*), **statut** et **objectif** (objectif d'épargne *>= 0* et statut associé, *UNIQUE(id_compte, id_mois)*), **categorie** (catalogue partagé des catégories), **budget_categorie** (budget prévu *>= 0* par compte et catégorie, *UNIQUE(id_compte, id_categorie)*), **depense** (montant *> 0*, date *AAAA-MM-JJ*, description, *deleted_at*) et **audit_log** (traçabilité des actions). Les clés étrangères sont activées via *PRAGMA foreign_keys = ON* à chaque connexion PDO, et la suppression logique (*deleted_at*) sur **depense** gère la corbeille et la restauration.
 
-**Difficultés rencontrées :** …
+**Difficultés rencontrées :** Éviter la redondance entre __date__ et rattachement mensuel sur __depenses__. Limitation de **mois** aux 12 mois d'une année unique (avec **id_compte** porté sur **salaire**, **objectif** et **depense** pour isoler les données par utilisateur), passage de **categorie** en catalogue partagé accompagné de **budget_categorie** pour conserver des budgets prévus propres à chaque compte, et choix de garder une relation directe (**1-N**) entre **compte** et **depense** plutôt qu'une table de jointure **N-N**.
+
 
 ---
 

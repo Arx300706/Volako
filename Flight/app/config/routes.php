@@ -30,5 +30,17 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('/users/@id:[0-9]', [ ApiExampleController::class, 'getUser' ]);
 		$router->post('/users/@id:[0-9]', [ ApiExampleController::class, 'updateUser' ]);
 	});
+
+	$router->get('/test-db', function() use ($app) {
+		$db = $app->db();
+		$fk = $db->query('PRAGMA foreign_keys;')->fetchColumn();
+		$mois = $db->query('SELECT COUNT(*) FROM mois;')->fetchColumn();
+
+		$app->json([
+			'connexion' => 'OK',
+			'foreign_keys' => (int) $fk,
+			'nombre_mois' => (int) $mois,
+		]);
+	});
 	
 }, [ SecurityHeadersMiddleware::class ]);
