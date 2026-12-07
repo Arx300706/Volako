@@ -42,7 +42,7 @@
 - [x] `.gitignore` en place (au minimum `vendor/`)
 - [ ] Règles de travail écrites (branches, messages de commit)
 
-**Répartition du travail pour cette étape :** Terminé
+**Répartition du travail pour cette étape :** …
 
 **Difficultés rencontrées :** …
 
@@ -50,10 +50,10 @@
 
 ## Étape 2 : Environnement
 
-- [ ] PHP installé (version : …)
-- [ ] Composer installé (version : …)
-- [ ] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
-- [ ] Environnement identique ou comparable chez les deux membres
+- [x] PHP installé (version : PHP 8.4.27)
+- [x] Composer installé (version : Composer 2.2.6 )
+- [x] Extension `pdo_sqlite` présente (vérifiée avec `php -m`)
+- [x] Environnement identique ou comparable chez les deux membres
 
 **Difficultés rencontrées et solutions trouvées :** …
 
@@ -61,14 +61,14 @@
 
 ## Étape 3 : Premier « Hello » avec Flight
 
-- [ ] FlightPHP installé
-- [ ] Une première route répond dans le navigateur
-- [ ] Choix de départ : minimal / squelette (barrer la mention inutile)
+- [x] FlightPHP installé
+- [x] Une première route répond dans le navigateur
+- [x] Choix de départ : minimal / ~~squelette~~ (barrer la mention inutile)
 - [ ] Le rôle de chaque dossier ou fichier principal est compris
 
 **Explication, en 3 lignes, du chemin parcouru par une requête (navigateur, route, réponse) :**
 
-…
+D'abord l'url écrit dans le navigateur indique le projet, grace à .htaccess, le serveur redirige vers public/index.php, qui est le point d'entrée, ensuite la route est vérifié dans routes.php et si elle existe, la fonction de la route est exécutée et le résultat est affiché dans le navigateur.
 
 ---
 
