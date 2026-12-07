@@ -1,12 +1,6 @@
 # 1. Dépendances Composer (chacun exécute `composer install` de son côté)
 /vendor/
 
-# 2. Configurations locales et identifiants BDD (évite d'écraser ceux du binôme)
-.env
-.env.local
-/app/config/config.php
-/config.php
-
 # 3. Logs, cache et fichiers temporaires
 /app/cache/
 /app/log/
